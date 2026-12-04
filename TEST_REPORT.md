@@ -121,7 +121,8 @@
 | 独立克隆静态检查 | 42 / 42 PASS |
 | 独立克隆应用启动 | 标题 `FocusFlow · 专注与节律`，版本 `2.0.0-rc.1`，计时可启动，console/page error 0，外部请求 0 |
 | Release 资产 | `FocusFlow.html`，404,191 bytes，SHA256 与本地构建一致 |
-| Windows 桌面快捷方式 | `C:\Users\Administrator\Desktop\FocusFlow.lnk` 指向桌面 `FocusFlow.html`；Edge 实际打开窗口标题为 `FocusFlow · 专注与节律` |
+| Windows 桌面快捷方式 | `%USERPROFILE%\Desktop\FocusFlow.lnk` 指向桌面 `FocusFlow.html`；Edge 实际打开窗口标题为 `FocusFlow · 专注与节律` |
+| 敏感信息扫描 | 43 个拟公开文件：无凭据、Token、私钥、邮箱、绝对路径或 Secret 占位符；截图仅含虚构示例数据 |
 
 ## 8. 未测试 / 受限项目
 
