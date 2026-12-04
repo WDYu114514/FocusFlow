@@ -1,0 +1,21 @@
+{
+  "test": "Real 25-minute continuous focus",
+  "startedAtLocal": "2026/12/4 17:11:57",
+  "completedAtLocal": "2026/12/4 17:37:01",
+  "plannedMs": 1500000,
+  "focusedMs": 1500000,
+  "focusedSeconds": 1500.0,
+  "wallSeconds": 1503,
+  "completed": true,
+  "endReason": "completed",
+  "sessionsCount": 1,
+  "minimizedOk": true,
+  "brownNoiseSelected": true,
+  "reloadBeforeStatus": "running",
+  "reloadAfterStatus": "running",
+  "reloadBeforeRemainingMs": 1443440,
+  "reloadAfterRemainingMs": 1442566,
+  "finalPhase": "break",
+  "errors": [],
+  "result": "PASS"
+}

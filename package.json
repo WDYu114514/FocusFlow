@@ -1,0 +1,15 @@
+{
+  "name": "focusflow",
+  "version": "2.0.0-rc.1",
+  "private": true,
+  "description": "FocusFlow · local-first focus, research and daily rhythm system",
+  "license": "MIT",
+  "scripts": {
+    "check": "node qa/automated-tests/static-check.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

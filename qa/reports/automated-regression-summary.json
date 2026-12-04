@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-12-04T09:11:46.198Z",
+  "app": "FocusFlow.html",
+  "tests": [
+    {
+      "id": "T01",
+      "name": "计时基础、暂停、刷新恢复与长休息",
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "name": "自定义轮次与两轮后长休息",
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "name": "手动结束记录、严格专注退出确认",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "自动下一阶段与截止后停止自动开始",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "后台标签计时与刷新恢复",
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "name": "多标签并发不重复持久化",
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "name": "任务增改、冲突、完成、删除与回收站恢复",
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "name": "重复任务生成与停止",
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "name": "时间轴顺延、原定/当前/实际与撤销",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "睡眠跨午夜、清醒扣除、补觉与历史编辑",
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "name": "情绪记录与15分钟计时",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "数据导出、导入合并去重、非法JSON与错误Schema",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "旧键迁移、损坏数据与存储不可用降级",
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "name": "本地音频导入、IndexedDB持久化、事件绑定与删除",
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "name": "主题、减少动态、响应式与弹窗边界",
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "name": "离线加载、无外部请求与计时可运行",
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "name": "XSS输入转义与数据边界",
+      "status": "PASS"
+    },
+    {
+      "id": "T18",
+      "name": "科研收尾/截止提醒、超时防刷屏与迷你计时窗口",
+      "status": "PASS"
+    }
+  ],
+  "passed": 18,
+  "failed": 0,
+  "note": "脱敏摘要；原始详情见本地 work/qa-extended-results.json（不公开）"
+}
