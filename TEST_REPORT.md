@@ -112,7 +112,18 @@
 - **QQ 音乐桥接不可用**：计时、任务与音频中心正常；只提示增强功能降级。
 - **离线**：无外部请求，计时与本地音频可用。
 
-## 7. 未测试 / 受限项目
+## 7. CI、Pages 与独立克隆验证
+
+| 验证项 | 结果 |
+| --- | --- |
+| GitHub Actions · CI（run 47309617466） | 成功；Static checks 与 Playwright smoke 两个 job 均通过 |
+| GitHub Actions · Deploy Pages（run 47309617412） | 成功；`https://wdyu114514.github.io/FocusFlow/` 返回 200 |
+| 独立克隆静态检查 | 42 / 42 PASS |
+| 独立克隆应用启动 | 标题 `FocusFlow · 专注与节律`，版本 `2.0.0-rc.1`，计时可启动，console/page error 0，外部请求 0 |
+| Release 资产 | `FocusFlow.html`，404,191 bytes，SHA256 与本地构建一致 |
+| Windows 桌面快捷方式 | `C:\Users\Administrator\Desktop\FocusFlow.lnk` 指向桌面 `FocusFlow.html`；Edge 实际打开窗口标题为 `FocusFlow · 专注与节律` |
+
+## 8. 未测试 / 受限项目
 
 | 项目 | 状态 | 原因 |
 | --- | --- | --- |
@@ -124,7 +135,7 @@
 | 多浏览器兼容 | PARTIAL | Chromium 151 完整测试；Edge 158 仅验证桌面快捷方式启动 |
 | 真实用户 30 天数据 | NOT_TESTED | 使用隔离虚构数据做统计与视觉验证，未采集真实个人数据 |
 
-## 8. 评分与结论
+## 9. 评分与结论
 
 | 维度 | 自评 | 说明 |
 | --- | ---: | --- |
