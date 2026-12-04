@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://focusflow.local/schemas/focusflow.schema.json",
+  "title": "FocusFlow Export v2",
+  "description": "Versioned export envelope produced by FocusFlow.html. All timestamps are Unix milliseconds unless stated otherwise.",
+  "type": "object",
+  "required": ["app", "schemaVersion", "data"],
+  "properties": {
+    "app": { "const": "FocusFlow" },
+    "exportedAt": { "type": "string", "format": "date-time" },
+    "schemaVersion": { "type": "integer", "minimum": 2 },
+    "data": { "$ref": "#/$defs/state" }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "state": {
+      "type": "object",
+      "required": ["deviceId", "settings", "targets", "plans", "sessions", "sleepLogs", "moodLogs"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "minimum": 2 },
+        "deviceId": { "type": "string", "minLength": 1 },
+        "updatedAt": { "type": "integer", "minimum": 0 },
+        "settings": { "type": "object" },
+        "targets": {
+          "type": "object",
+          "properties": {
+            "stage": { "type": "string" },
+            "cutoff": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+            "bed": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+            "wake": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+            "finalBed": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+            "finalWake": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" }
+          },
+          "additionalProperties": true
+        },
+        "template": { "type": "array", "items": { "$ref": "#/$defs/templateItem" } },
+        "plans": {
+          "type": "object",
+          "description": "Map of YYYY-MM-DD to task arrays.",
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/task" } }
+        },
+        "sessions": { "type": "array", "items": { "$ref": "#/$defs/session" } },
+        "sleepLogs": { "type": "array", "items": { "$ref": "#/$defs/sleepLog" } },
+        "moodLogs": { "type": "array", "items": { "$ref": "#/$defs/moodLog" } },
+        "trash": { "type": "array", "items": { "$ref": "#/$defs/task" } },
+        "timer": { "type": "object" },
+        "music": { "type": "object" },
+        "ui": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "templateItem": {
+      "type": "object",
+      "required": ["id", "start", "title", "category"],
+      "properties": {
+        "id": { "type": "string" },
+        "start": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "end": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "task": {
+      "type": "object",
+      "required": ["id", "date", "title", "category", "start"],
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string" },
+        "start": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "end": { "type": "string" },
+        "originalStart": { "type": "string" },
+        "originalEnd": { "type": "string" },
+        "pomos": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "completedPomos": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "priority": { "enum": ["low", "medium", "high"] },
+        "done": { "type": "boolean" },
+        "cancelled": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 2000 },
+        "order": { "type": "integer" },
+        "recurrence": { "type": "string" },
+        "actualStart": { "type": ["string", "null"] },
+        "actualEnd": { "type": ["string", "null"] },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+    "session": {
+      "type": "object",
+      "required": ["id", "date", "title", "category", "mode", "startedAt", "endedAt", "focusedMs", "completed"],
+      "properties": {
+        "id": { "type": "string" },
+        "completionId": { "type": "string" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "taskId": { "type": ["string", "null"] },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "mode": { "type": "string" },
+        "startedAt": { "type": "integer", "minimum": 0 },
+        "endedAt": { "type": "integer", "minimum": 0 },
+        "plannedMs": { "type": "integer", "minimum": 0 },
+        "focusedMs": { "type": "integer", "minimum": 0 },
+        "completed": { "type": "boolean" },
+        "endReason": { "type": "string" },
+        "deviceId": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "sleepLog": {
+      "type": "object",
+      "required": ["id", "date", "bed", "wake"],
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "bed": { "type": "string" },
+        "fall": { "type": "string" },
+        "wake": { "type": "string" },
+        "awake": { "type": "integer", "minimum": 0, "maximum": 720 },
+        "nap": { "type": "integer", "minimum": 0, "maximum": 720 },
+        "quality": { "type": "string" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+    "moodLog": {
+      "type": "object",
+      "required": ["id", "date", "anxiety", "energy"],
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "integer" },
+        "anxiety": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "energy": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "emotion": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 2000 },
+        "rumination": { "type": "string", "maxLength": 2000 },
+        "action": { "type": "string", "maxLength": 2000 },
+        "park": { "type": "string", "maxLength": 2000 }
+      },
+      "additionalProperties": true
+    }
+  }
+}
