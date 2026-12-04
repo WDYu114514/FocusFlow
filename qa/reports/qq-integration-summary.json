@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-04T13:06:01.232Z",
+  "environment": "Windows SMTC + QQMusic.exe + loopback bridge",
+  "qqMusicFound": true,
+  "linkage": [
+    {
+      "step": "start focus",
+      "result": "PASS",
+      "status": "Playing"
+    },
+    {
+      "step": "manual timer pause",
+      "result": "PASS",
+      "musicKeptPlaying": true
+    },
+    {
+      "step": "resume timer",
+      "result": "PASS",
+      "musicKeptPlaying": true
+    },
+    {
+      "step": "focus complete",
+      "result": "PASS",
+      "status": "Paused"
+    },
+    {
+      "step": "research cutoff",
+      "result": "PASS",
+      "status": "Paused"
+    }
+  ],
+  "security": {
+    "badToken": 401,
+    "badOrigin": 403,
+    "badCommand": 400
+  },
+  "consoleOrPageErrors": 0,
+  "privacy": "No track title, token, local absolute path or user data is included."
+}

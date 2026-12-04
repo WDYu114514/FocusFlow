@@ -2,6 +2,43 @@
 
 All notable changes to FocusFlow are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0-rc.2] — 2026-12-04
+
+### Added
+
+- Action-first RC.2 visual system: 272px / minmax(540px, 1fr) / 260px desktop rails, lower-weight side panels, a 190×52px labeled primary capsule, and a consolidated low-weight Today status area.
+- Six synthesized zen cues (wood, zen bell, singing bowl, water drop, wind chime, airy chord), a redesigned sound center, and progressive disclosure for advanced audio settings.
+- Optional Windows QQ Music bridge (`integration/qqmusic/`) using the System Media Transport Controls (SMTC) manager.
+- Real QQ Music Q4 integration: media-session discovery, actual status, play/pause/previous/next, focus-start play, completion/cutoff pause, manual-pause preservation, idempotency and local security controls.
+- RC.1/RC.2 comparison screenshots, RC.2 responsive evidence, and independent-review handoff material.
+
+### Changed
+
+- Moved the current task above the timer and reduced reset/skip to secondary icon controls so each timer state has only one dominant action.
+- Reduced visual competition from task lists and statistics; secondary status now uses compact dividers, smaller type and lower card weight.
+- Added a low-height desktop breakpoint for 1366×768 and explicit mobile primary-button sizing for 768 / 390 / 370px viewports.
+- Sound center opens with chimes, ambience, local music and volume; event bindings, segments, looping and fades are folded under Advanced.
+- Exported JSON and local snapshots now omit the QQ bridge token; imports and snapshot restores preserve the current device token.
+
+### Fixed
+
+- Fixed the primary action falling below the initial viewport at 1366×768.
+- Fixed generic `.control-round` rules overriding primary-button height on 768 / 390 / 370px layouts.
+- Added the missing `#i-monitor` symbol used by the narrow-screen system-theme control.
+- Fixed manual timer pause incorrectly pausing QQ Music.
+- Prevented duplicate `play` commands and 409 responses when resuming a paused timer.
+- Prevented QQ bridge credentials from leaking into JSON exports or local backups.
+- Prevented duplicate focus-session records when both UI and timer callbacks observe the same completion.
+
+### Known limitations
+
+- Dot integration remains D1 only (manual JSON import/export); no verified automatic channel.
+- Real two-device sync remains BLOCKED.
+- Independent quality review is not done; handoff material is provided.
+- Human subjective listening review is not tested.
+- QQ Music Q4 is verified only on the tested Windows machine with a local bridge; GitHub Pages does not connect to a visitor's local bridge.
+- Mini timer is a normal browser popup, not a system-level always-on-top window.
+
 ## [2.0.0-rc.1] — 2026-12-04
 
 ### Added

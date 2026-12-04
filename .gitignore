@@ -7,6 +7,10 @@ test-results/
 playwright-report/
 node_modules/
 
+# Private QQ media evidence must never be published
+docs/screenshots-rc2/rc2-13-qq-bridge.png
+docs/screenshots-rc2/*qq-bridge-real*
+
 # Secrets and environment
 .env
 .env.*

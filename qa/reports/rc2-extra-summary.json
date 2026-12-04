@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-04T13:17:44.721Z",
+  "appVersion": "2.0.0-rc.2",
+  "tests": [
+    {
+      "id": "R01",
+      "name": "离线启动、版本与 DOM 唯一性",
+      "status": "PASS",
+      "detail": "externalRequests=0; duplicateIds=0; missingIcons=0"
+    },
+    {
+      "id": "R02",
+      "name": "时间戳计时、暂停与单次完成记录",
+      "status": "PASS",
+      "detail": "completionRecords=1; duplicateCompletionPrevented=true"
+    },
+    {
+      "id": "R03",
+      "name": "键盘启动暂停、四主题与跨午夜计算",
+      "status": "PASS",
+      "detail": "keyboardControls=true; themes=4; crossMidnightMinutes=450"
+    },
+    {
+      "id": "R04",
+      "name": "六种提示音、环境音与高级披露",
+      "status": "PASS",
+      "detail": "chimes=6; ambientQuickControl=true; advancedFoldedByDefault=true"
+    },
+    {
+      "id": "R05",
+      "name": "声音中心 960 半屏与 390 手机边界",
+      "status": "PASS",
+      "detail": "halfBoundary=true; mobileBoundary=true"
+    },
+    {
+      "id": "R06",
+      "name": "七视口无横向溢出且主按钮首屏可见",
+      "status": "PASS",
+      "detail": "1920x1080, 1440x960, 1366x768, 960x1080, 768x1024, 390x844, 370x812"
+    },
+    {
+      "id": "R07",
+      "name": "导出后重置再导入与令牌排除",
+      "status": "PASS",
+      "detail": "schemaVersion=2; exportedTokenAbsent=true; backupTokenAbsent=true; reimported=true"
+    },
+    {
+      "id": "R08",
+      "name": "存储不可用降级与核心计时",
+      "status": "PASS",
+      "detail": "storageAvailable=false; timerStillRuns=true; degradedNotice=true"
+    },
+    {
+      "id": "R09",
+      "name": "迷你窗口内容与能力边界",
+      "status": "PASS",
+      "detail": "miniTimer=true; explicitTopmostBoundary=true"
+    }
+  ],
+  "passed": 9,
+  "failed": 0
+}
