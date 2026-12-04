@@ -1,0 +1,39 @@
+# Local working data and test profiles
+work/
+outputs/
+profile*/
+.playwright/
+test-results/
+playwright-report/
+node_modules/
+
+# Secrets and environment
+.env
+.env.*
+secrets/
+credentials/
+*.pem
+*.key
+
+# Personal data exports
+FocusFlow-backup-*.json
+FocusFlow-sessions-*.csv
+*backup*.json
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
