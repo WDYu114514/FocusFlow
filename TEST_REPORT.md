@@ -181,21 +181,25 @@ RC.1 已修复的 D01—D08 仍由完整回归覆盖，无回归。
 
 ## 9. CI、Pages 与独立克隆
 
-RC.1 基线已建立并验证：
+RC.2 功能提交 `b048b9c` 已实际推送并验证：
 
-- GitHub Actions CI 成功。
-- GitHub Pages 部署成功。
-- 独立克隆静态检查 42/42。
-- 独立克隆应用可启动，控制台错误 0。
-- Windows 桌面快捷方式可打开应用。
+| 验证项 | 结果 |
+| --- | --- |
+| GitHub Actions · CI（run 47342995815） | **success**；Static checks 11s，Playwright smoke 43s |
+| GitHub Actions · Deploy Pages（run 47342995636） | **success** |
+| Pages 根页面 | HTTP 200；标题 `FocusFlow · 专注与节律` |
+| Pages 应用页 | HTTP 200；包含 `2.0.0-rc.2` 与 `Offline · v2.0 RC.2` |
+| 独立克隆静态检查 | 42 / 42 PASS |
+| 独立克隆应用启动 | 标题正确、版本 `2.0.0-rc.2`、计时进入 running、console/page error 0、external requests 0 |
+| Windows 桌面 | `%USERPROFILE%\Desktop\FocusFlow.html` 与 `FocusFlow.lnk` 已更新；桌面路径启动版本、标题、计时与 SHA256 均正确 |
 
-RC.2 发布后的新 CI、Pages、Release 与克隆结果将在发布流程完成后补记；不以本地结果冒充远端运行结果。
+GitHub Actions 同时报告了上游 `actions/checkout@v4` / `setup-node@v4` 的 Node.js 20 运行时弃用警告；该警告未导致 job 失败，不属于产品缺陷。真实 25 分钟、QQ 本机联动和 Dot 等环境依赖测试仍只在本地验收，不用 CI 结果代替。
 
 ## 10. 敏感信息审查
 
 - 当前树与 RC.2 拟公开文件：未发现真实 Token、Bearer 凭据、API Key、私钥、Cookie、用户任务/睡眠/情绪记录、真实 QQ 曲名或浏览器 profile。
 - 当前树：`work/`、`outputs/`、本地截图私有证据、`node_modules/` 与导出文件均未跟踪。
-- 全部可达历史扫描（5 个提交）：未发现真实凭据。
+- 截至 RC.2 功能提交 `b048b9c` 的全部可达历史扫描（5 个提交）：未发现真实凭据。
 - 历史中有一条 RC.1 测试报告记录过 Windows 桌面快捷方式的绝对路径，当前版本已移除。根据“不重写公开历史、不强制推送”的约束，本轮保留历史提交、仅将路径从当前树和后续版本中删除，并在最终回执中披露。
 
 ## 11. 未测试 / 受限项目
